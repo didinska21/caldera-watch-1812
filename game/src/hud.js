@@ -69,7 +69,7 @@ export function drawHud(ctx, game, cam, t) {
   ctx.fillText('WIND ' + game.wind + ' kt', VIEW_W - 68, 446);
   }
   // objective panel
-  panel(ctx, 16, 14, 392, 166, 'SORTIE ' + game.sortie.n + '/12 — ' + game.sortie.title.toUpperCase());
+  panel(ctx, 16, 14, 392, 166, 'CALDERA WATCH · SORTIE ' + game.sortie.n + '/12 — ' + game.sortie.title.toUpperCase());
   ctx.font = 'bold 19px Verdana,sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
   wrapText(ctx, game.target ? game.target.label : 'Sortie complete', 28, 62, 368, 23, 2);
   ctx.font = '14px Verdana,sans-serif'; ctx.fillStyle = '#ffd9a0';

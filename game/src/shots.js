@@ -13,7 +13,7 @@ export function applyShot(game, name) {
     game.campaign.score = 2840;
     s.x = -700; s.y = 560; s.z = 2100;
     s.heading = -0.18; s.pitch = 0.05; s.roll = -0.42;
-    s.speed = 58; s.throttle = 0.78; s.fuel = 71; s.water = 88; s.heat = 0.44;
+    s.speed = 58; s.vy = 2.1; s.throttle = 0.78; s.fuel = 71; s.water = 88; s.heat = 0.44;
     s.damage = [0.08, 0.12, 0.05, 0.18, 0.04, 0.1];
     game.camera = 'chase';
     game.goalOverride = {
@@ -26,9 +26,10 @@ export function applyShot(game, name) {
     // Lit seven-gauge cockpit on final to the Sora Dock water strip.
     game.campaign.sortieIndex = 3;
     game.campaign.lavaProgress = 0.34;
+    game.campaign.score = 1640;
     s.x = -620; s.y = 240; s.z = -420;
     s.heading = 0.28; s.pitch = -0.04; s.roll = 0.16;
-    s.speed = 41; s.throttle = 0.46; s.fuel = 58; s.water = 30; s.heat = 0.38;
+    s.speed = 41; s.vy = -1.8; s.throttle = 0.46; s.fuel = 58; s.water = 30; s.heat = 0.38;
     s.damage = [0.05, 0.1, 0.22, 0.08, 0.12, 0.16];
     game.camera = 'cockpit';
     game.goalOverride = null;
@@ -43,7 +44,7 @@ export function applyShot(game, name) {
     game.campaign.score = 5120;
     s.x = 1500; s.y = 360; s.z = 100;
     s.heading = 0.6; s.pitch = -0.02; s.roll = 0.3;
-    s.speed = 52; s.throttle = 0.66; s.fuel = 44; s.water = 64; s.heat = 0.58;
+    s.speed = 52; s.vy = -0.9; s.throttle = 0.66; s.fuel = 44; s.water = 64; s.heat = 0.58;
     s.dropping = 1.6;
     s.damage = [0.2, 0.26, 0.14, 0.3, 0.1, 0.22];
     game.camera = 'chase';
@@ -62,7 +63,7 @@ export function applyShot(game, name) {
     game.campaign.score = 7960;
     s.x = -100; s.y = 300; s.z = 300;
     s.heading = -0.2; s.pitch = -0.03; s.roll = -0.14;
-    s.speed = 39; s.throttle = 0.4; s.fuel = 23; s.water = 0; s.heat = 0.3;
+    s.speed = 39; s.vy = -2.1; s.throttle = 0.4; s.fuel = 23; s.water = 0; s.heat = 0.3;
     s.damage = [0.28, 0.34, 0.2, 0.4, 0.24, 0.3];
     game.camera = 'chase';
     game.goalOverride = {

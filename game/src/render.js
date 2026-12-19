@@ -192,7 +192,7 @@ function drawLavaFlows(ctx, cam, game) {
     const reach = clamp((700 + game.campaign.lavaProgress * 6200) / dist, 0, 1);
     if (reach <= 0.08) continue;
     ctx.lineCap = 'round';
-    for (const [width, style] of [[15, 'rgba(52,36,30,0.85)'], [7, 'rgba(255,92,16,0.92)'], [3, 'rgba(255,196,64,0.95)']]) {
+    for (const [width, style] of [[13, 'rgba(38,28,26,0.92)'], [5, 'rgba(255,92,16,0.92)'], [2, 'rgba(255,196,64,0.95)']]) {
       ctx.strokeStyle = style;
       ctx.beginPath();
       let started = false;
@@ -202,7 +202,7 @@ function drawLavaFlows(ctx, cam, game) {
         const z = VOLCANO.z + dz * t + (dx / dist) * wob;
         const p = project(cam, x, Math.max(4, heightAt(x, z)) + 7, z);
         if (!p) { started = false; continue; }
-        ctx.lineWidth = clamp(p.s * width, 0.8, 11);
+        ctx.lineWidth = clamp(p.s * width, 0.8, 8);
         if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
       }
       ctx.stroke();
@@ -479,7 +479,7 @@ export function drawAircraftChase(ctx, game, t) {
   // water stream sheet while dropping
   if (s.dropping > 0) {
     const grad = ctx.createLinearGradient(0, cy + 60, 0, VIEW_H);
-    grad.addColorStop(0, 'rgba(170,228,250,0.42)');
+    grad.addColorStop(0, 'rgba(170,228,250,0.62)');
     grad.addColorStop(1, 'rgba(120,200,240,0.08)');
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -500,7 +500,20 @@ export function renderScene(ctx, game, particles, t) {
   for (const v of sortedVillages) drawVillage(ctx, cam, v, game);
   drawParticles(ctx, cam, particles);
   if (game.target && game.target.goal === 'ring') drawRing(ctx, cam, game.target, t);
-  if (game.camera === 'chase') drawAircraftChase(ctx, game, t);
+  if (game.camera === 'chase') {
+    // aircraft shadow on the terrain below, so altitude reads at a glance
+    const gy = Math.max(0, heightAt(game.state.x, game.state.z));
+    const shadow = project(cam, game.state.x + 60, gy + 4, game.state.z + 40);
+    if (shadow) {
+      const agl = Math.max(0, game.state.y - gy);
+      const w = clamp(shadow.s * 150, 8, 150) * clamp(1 - agl / 2600, 0.35, 1);
+      ctx.fillStyle = 'rgba(10,26,34,' + clamp(0.42 - agl / 3200, 0.12, 0.42) + ')';
+      ctx.beginPath();
+      ctx.ellipse(shadow.x, shadow.y, w, w * 0.24, -game.state.roll * 0.5, 0, 7);
+      ctx.fill();
+    }
+    drawAircraftChase(ctx, game, t);
+  }
   // ash haze vignette when the plume is thick
   if (game.ash > 0.3) {
     const grad = ctx.createRadialGradient(VIEW_W / 2, VIEW_H / 2, VIEW_H * 0.32, VIEW_W / 2, VIEW_H / 2, VIEW_H * 0.85);

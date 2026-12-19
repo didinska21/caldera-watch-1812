@@ -37,10 +37,10 @@ export function drawCockpit(ctx, game, t) {
   // windshield pillars and glareshield
   ctx.fillStyle = '#16232c';
   ctx.beginPath();
-  ctx.moveTo(0, 0); ctx.lineTo(150, 0); ctx.lineTo(330, VIEW_H); ctx.lineTo(0, VIEW_H);
+  ctx.moveTo(0, 0); ctx.lineTo(84, 0); ctx.lineTo(238, VIEW_H); ctx.lineTo(0, VIEW_H);
   ctx.closePath(); ctx.fill();
   ctx.beginPath();
-  ctx.moveTo(VIEW_W, 0); ctx.lineTo(VIEW_W - 150, 0); ctx.lineTo(VIEW_W - 330, VIEW_H); ctx.lineTo(VIEW_W, VIEW_H);
+  ctx.moveTo(VIEW_W, 0); ctx.lineTo(VIEW_W - 84, 0); ctx.lineTo(VIEW_W - 238, VIEW_H); ctx.lineTo(VIEW_W, VIEW_H);
   ctx.closePath(); ctx.fill();
   ctx.fillRect(0, 0, VIEW_W, 34);
   const panelY = VIEW_H - 238;
