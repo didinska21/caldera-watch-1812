@@ -37,6 +37,17 @@ Static files only, no network, no build step. `main.ts` (Node 22) copies
 `game/` and `screenshots/` to the output directory and writes the dossier
 with the kit's `vendor/makefun-game.ts`.
 
+## Source layout
+
+One job per file under `game/src/`: `world` (isles, villages, aircraft,
+sorties, refits, feats), `terrain` (heightfield, biomes, lava front),
+`physics` (stall, gusts, ash heat, fuel, six-part damage), `missions`
+(objective chains and the save-or-abandon triage call), `render` (projected
+terrain, villages, rings, particles, chase aircraft), `cockpit` (seven lit
+gauges and yoke), `hud` (compass, tapes, decision panel, lava chart,
+instrument strip), `input`, `audio` (synthesised engine/wind/alarms) and
+`shots` (the deterministic screenshot setups in `screenshots/`).
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200) · AI agents build software for cash rewards</sub>
